@@ -30,12 +30,14 @@ class QueritToolSpec(BaseToolSpec):
         base_url: str = "https://api.querit.ai",
         timeout: float = 60.0,
     ) -> None:
-        """Initialize the Querit tool spec.
+        """
+        Initialize the Querit tool spec.
 
         Args:
             api_key (str): Querit API key for authentication.
             base_url (str): Base API endpoint URL. Defaults to "https://api.querit.ai".
             timeout (float): HTTP request timeout in seconds. Defaults to 60.0.
+
         """
         super().__init__()
         self._client = QueritClient(
@@ -70,7 +72,8 @@ class QueritToolSpec(BaseToolSpec):
         return "\n".join(lines)
 
     def search(self, query: str, count: int = 10) -> str:
-        """Perform a basic web search using the Querit Search API.
+        """
+        Perform a basic web search using the Querit Search API.
 
         Args:
             query (str): The search query text.
@@ -78,6 +81,7 @@ class QueritToolSpec(BaseToolSpec):
 
         Returns:
             str: Formatted search results including titles, URLs, and snippets.
+
         """
         req = SearchRequest(query=query, count=count)
         response = self._client.search(req)
@@ -155,10 +159,9 @@ class QueritToolSpec(BaseToolSpec):
             sleep(delay)
         return error
 
-    def search_with_language(
-        self, query: str, language: str, count: int = 10
-    ) -> str:
-        """Perform a web search filtered by language.
+    def search_with_language(self, query: str, language: str, count: int = 10) -> str:
+        """
+        Perform a web search filtered by language.
 
         Args:
             query (str): The search query text.
@@ -169,6 +172,7 @@ class QueritToolSpec(BaseToolSpec):
 
         Returns:
             str: Formatted search results filtered by the specified language.
+
         """
         req = SearchRequest(
             query=query,
@@ -178,10 +182,9 @@ class QueritToolSpec(BaseToolSpec):
         response = self._client.search(req)
         return self._format_results(response)
 
-    def search_with_geo(
-        self, query: str, country: str, count: int = 10
-    ) -> str:
-        """Perform a web search restricted to results from a specific country.
+    def search_with_geo(self, query: str, country: str, count: int = 10) -> str:
+        """
+        Perform a web search restricted to results from a specific country.
 
         Args:
             query (str): The search query text.
@@ -194,6 +197,7 @@ class QueritToolSpec(BaseToolSpec):
 
         Returns:
             str: Formatted search results restricted to the specified country.
+
         """
         req = SearchRequest(
             query=query,
@@ -210,7 +214,8 @@ class QueritToolSpec(BaseToolSpec):
         exclude_sites: Optional[List[str]] = None,
         count: int = 10,
     ) -> str:
-        """Perform a web search with site-level whitelist or blacklist filters.
+        """
+        Perform a web search with site-level whitelist or blacklist filters.
 
         Args:
             query (str): The search query text.
@@ -222,6 +227,7 @@ class QueritToolSpec(BaseToolSpec):
 
         Returns:
             str: Formatted search results with site filters applied.
+
         """
         req = SearchRequest(
             query=query,
@@ -236,7 +242,8 @@ class QueritToolSpec(BaseToolSpec):
     def search_with_time_range(
         self, query: str, time_range: str, count: int = 10
     ) -> str:
-        """Perform a web search filtered to a specific time range.
+        """
+        Perform a web search filtered to a specific time range.
 
         Args:
             query (str): The search query text.
@@ -247,6 +254,7 @@ class QueritToolSpec(BaseToolSpec):
 
         Returns:
             str: Formatted search results filtered to the specified time range.
+
         """
         req = SearchRequest(
             query=query,
