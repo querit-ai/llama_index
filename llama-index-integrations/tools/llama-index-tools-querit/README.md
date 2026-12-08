@@ -1,6 +1,6 @@
-# Querit Search Tool
+# Querit Search and Contents Tools
 
-This tool connects to the [Querit Search API](https://querit.ai) and allows an Agent to perform web searches with optional filters for language, geography, site whitelist/blacklist, and time range.
+`QueritToolSpec` lets an agent search the web and retrieve page contents. Searches support language, country, domain, and time filters. [Querit API documentation](https://www.querit.ai/en/docs/overview/about)
 
 ## Installation
 
@@ -34,4 +34,4 @@ print(await agent.run("Search for Python tutorials from the United States only")
 - `search_with_site_filter`: Search with domain whitelist and/or blacklist.
 - `search_with_time_range`: Search filtered to a time range (e.g. `"d1"` past day, `"w1"` past week, `"m1"` past month, `"y1"` past year).
 
-This loader is designed to be used as a way to load data as a Tool in an Agent.
+- `get_contents`: Read up to 10 public URLs per call. The JSON response includes content and per-URL fetch statuses. Optional inputs include output format, crawl timeout, metadata, content length, and highlights.
